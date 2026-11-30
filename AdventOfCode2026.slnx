@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Solution Items/" />
+  <Project Path="Benchmarks/Benchmarks.csproj" />
+  <Project Path="Solutions/Solutions.csproj" />
+  <Project Path="Visualizer/Visualizer.csproj" />
+</Solution>
