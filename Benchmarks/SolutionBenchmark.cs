@@ -6,25 +6,34 @@ namespace Benchmarks;
 
 public class SolutionBenchmark
 {
-    private readonly Solution[] _solutions = [];
+    public Solution[] Solutions { get; } = [
+        new Day1(),
+    ];
 
-    [ArgumentsSource(nameof(_solutions))]
-    [Benchmark]
-    public void ParseInput(Solution solution)
+    [GlobalSetup]
+    public void Setup()
     {
-        solution.ParseInput();
+        foreach (var solution in Solutions)
+            solution.ParseInputAsync(false);
     }
-    [ArgumentsSource(nameof(_solutions))]
+
+    [ArgumentsSource(nameof(Solutions))]
     [Benchmark]
-    public void SolvePart1(Solution solution)
+    public async Task ParseInput(Solution solution)
     {
-        solution.SolvePart1();
+        await solution.ParseInputAsync(false);
     }
-    [ArgumentsSource(nameof(_solutions))]
+    [ArgumentsSource(nameof(Solutions))]
     [Benchmark]
-    public void SolvePart2(Solution solution)
+    public async Task SolvePart1(Solution solution)
     {
-        solution.SolvePart2();
+        await solution.SolvePart1Async(false);
+    }
+    [ArgumentsSource(nameof(Solutions))]
+    [Benchmark]
+    public async Task SolvePart2(Solution solution)
+    {
+        await solution.SolvePart2Async(false);
     }
 
 }

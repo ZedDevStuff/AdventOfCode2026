@@ -53,17 +53,25 @@ internal class Program
 
     private static async Task<int> RunChallengeAsync(ParseResult result, int day, int part, bool test)
     {
-        try
+        return day switch
         {
-            throw day switch
+            1 => await RunSolution(new Day1(), part, test),
+            _ => throw new NotImplementedException($"Solution for day {day} is not implemented yet."),
+        };
+
+        static async Task<int> RunSolution(Solution solution, int part, bool test)
+        {
+            try
             {
-                _ => new NotImplementedException($"Solution for day {day} is not implemented yet."),
-            };
-        }
-        catch (NotImplementedException ex)
-        {
-            Console.Error.WriteLine(ex.Message);
-            return 1;
+                await solution.ParseInputAsync(test);
+                Console.WriteLine(await solution.SolveAsync(part, test));
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Error while running solution: {ex.Message}");
+                return 1;
+            }
         }
     }
 }

@@ -1,0 +1,20 @@
+{
+  "profiles": {
+    "Solve Day Part 1": {
+      "commandName": "Project",
+      "commandLineArgs": "-d 1 -p 1"
+    },
+    "Solve Day Part 1 (Test Data)": {
+      "commandName": "Project",
+      "commandLineArgs": "-d 1 -p 1 -t"
+    },
+    "Solve Day Part 2": {
+      "commandName": "Project",
+      "commandLineArgs": "-d 1 -p 2"
+    },
+    "Solve Day Part 2 (Test Data)": {
+      "commandName": "Project",
+      "commandLineArgs": "-d 1 -p 2 -t"
+    }
+  }
+}
