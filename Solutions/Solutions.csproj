@@ -17,6 +17,8 @@
 
   <ItemGroup>
     <Folder Include="Common\" />
+    <Folder Include="Inputs\Day2\" />
+    <Folder Include="Inputs\Day3\" />
     <Folder Include="Properties\" />
   </ItemGroup>
 

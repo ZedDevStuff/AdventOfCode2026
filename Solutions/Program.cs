@@ -56,6 +56,7 @@ internal class Program
         return day switch
         {
             1 => await RunSolution(new Day1(), part, test),
+            2 => await RunSolution(new Day2(), part, test),
             _ => throw new NotImplementedException($"Solution for day {day} is not implemented yet."),
         };
 
